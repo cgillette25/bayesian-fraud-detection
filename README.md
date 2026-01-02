@@ -1,25 +1,48 @@
-# Bayesian Anomaly Detection on Credit Card Fraud (PyMC + MCMC)
+# Bayesian Fraud Detection with Uncertainty Quantification
 
-This project demonstrates Bayesian statistical modeling for anomaly detection on an extremely imbalanced dataset using PyMC and Markov Chain Monte Carlo (NUTS). It emphasizes posterior inference, uncertainty quantification, posterior predictive checks, and decision-making under class imbalance.
+Bayesian credit card fraud detection using probabilistic logistic regression and variational inference.
 
-## Dataset
-Credit Card Fraud Detection (Kaggle): anonymized PCA features (V1–V28) plus `Time`, `Amount`, and target `Class`.
+This project focuses on uncertainty estimation, time-based evaluation, and performance under extreme class imbalance.
 
-## Method Overview
-- Frequentist baseline: logistic regression (scikit-learn)
-- Bayesian model: logistic regression with weakly informative priors + hierarchical shrinkage
-- Inference: MCMC (NUTS), convergence diagnostics (R-hat, ESS), trace plots
-- Model criticism: posterior predictive checks
-- Evaluation: ROC AUC and PR AUC (primary), threshold selection under cost asymmetry
-- Split strategy: **time-based split** (train on earlier transactions; test on later transactions)
+## Key Points
+
+- Rare event classification (<0.2% fraud rate)
+- Time-based train/test split to prevent leakage
+- Precision–Recall AUC as primary metric
+- Frequentist logistic regression baseline
+- Bayesian logistic regression with posterior predictive uncertainty
+- Variational inference (ADVI) used for scalable Bayesian inference
+
+## Results
+
+| Model | ROC AUC | PR AUC |
+|------|--------:|-------:|
+| Frequentist Logistic Regression | 0.9857 | 0.7531 |
+| Bayesian Logistic Regression (ADVI) | 0.9756 | 0.7593 |
+
+The Bayesian model provides competitive performance and calibrated uncertainty estimates.
+
+## Why Bayesian
+
+The Bayesian model outputs a full posterior distribution for fraud risk.  
+This enables uncertainty-aware decisions such as automated approval, manual review, or escalation.
+
+## Repository Structure
+bayesian-fraud-detection/
+├── data/
+│ └── creditcard.csv
+├── notebooks/
+│ └── bayesian_fraud_detection.ipynb
+├── src/
+├── requirements.txt
+└── README.md
+
 
 ## Reproducibility
-Create a Python virtual environment
-Install dependencies from requirements.txt
-Download the Kaggle dataset into the local data directory
-Run notebooks/01_bayesian_fraud_detection.ipynb
 
-## Structure
-notebooks/ — analysis and results
-src/ — data, models, metrics, plots
-outputs/ — generated figures and report artifacts
+- Public dataset
+- Deterministic notebook
+- Runs end to end on a standard machine
+
+See the notebook for full methodology, diagnostics, and analysis.
+
